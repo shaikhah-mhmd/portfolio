@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shaikhah.Dev</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --brown: #2C1A1D;
+            --navy: #1E2235;
+            --purple: #4A3562;
+            --rose: #9B6B8A;
+            --light: #C8CDE8;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: #14151F;
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            height: 72px;
+            display: flex;
+            align-items: center;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+        }
+
+        nav .container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.55;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: var(--rose);
+            color: var(--brown);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.85;
+        }
+
+        /* ── HERO ── */
+        .hero-wrapper {
+            background: var(--navy);
+            padding: 40px 0 48px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 32px 40px 32px;
+            margin-bottom: 0;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-bottom: 28px;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--purple);
+            border: 2px solid rgba(155, 107, 138, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 700;
+            color: #E0D0F0;
+            flex-shrink: 0;
+        }
+
+        .hero-info {
+            flex: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 6px;
+        }
+
+        .hero-name {
+            font-family: var(--serif);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--light);
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+
+        .hero-role {
+            font-size: 14px;
+            color: var(--light);
+            opacity: 0.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-filled {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 999px;
+            background: var(--rose);
+            color: var(--brown);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .btn-filled:hover {
+            opacity: 0.85;
+        }
+
+        .btn-outline {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--light);
+            border: 1px solid rgba(200, 205, 232, 0.3);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(200, 205, 232, 0.7);
+            color: #fff;
+        }
+
+        /* ── ABOUT inside hero card ── */
+        .hero-about {
+            padding: 28px 0 0;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--light);
+            opacity: 0.45;
+            margin-bottom: 14px;
+        }
+
+        .about-text {
+            font-size: 14px;
+            color: var(--light);
+            opacity: 0.65;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* ── PROJECTS SECTION ── */
+        .projects-section {
+            background: var(--navy);
+            padding: 0 0 48px;
+            scroll-margin-top: 88px;
+        }
+
+        .projects-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 32px 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 4px;
+        }
+
+        .project-card {
+            background: var(--brown);
+            border-radius: 16px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 0 24px rgba(155, 107, 138, 0.18);
+            transition: box-shadow 0.3s, transform 0.3s;
+            position: relative;
+            min-height: 280px;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 0 40px rgba(155, 107, 138, 0.32);
+            transform: translateY(-3px);
+        }
+
+        .project-card-badge {
+            position: absolute;
+            top: -13px;
+            left: 20px;
+            background: var(--brown);
+            border: 1px solid rgba(155, 107, 138, 0.4);
+            border-radius: 999px;
+            padding: 3px 14px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--rose);
+            font-family: var(--serif);
+            font-style: italic;
+        }
+
+        .project-title {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--light);
+            margin-top: 10px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--light);
+            opacity: 0.55;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .project-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--rose);
+            background: rgba(155, 107, 138, 0.15);
+            border: 0.5px solid rgba(155, 107, 138, 0.4);
+            border-radius: 999px;
+            padding: 4px 12px;
+            text-decoration: none;
+            width: fit-content;
+            transition: background 0.2s;
+        }
+
+        .project-demo:hover {
+            background: rgba(155, 107, 138, 0.28);
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .projects-label {
+            margin-bottom: 24px;
+            padding-top: 12px;
+        }
+
+        .tag {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(155, 107, 138, 0.15);
+            color: var(--rose);
+            border: 0.5px solid rgba(155, 107, 138, 0.35);
+        }
+
+        /* ── STATS ── */
+        .stats-section {
+            background: var(--navy);
+            padding: 0 0 48px;
+            scroll-margin-top: 88px;
+        }
+
+        .stats-section .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            border-radius: 16px;
+            padding: 32px 20px 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 24px rgba(155, 107, 138, 0.15);
+        }
+
+        .stat-card:nth-child(1) {
+            background: var(--brown);
+        }
+
+        .stat-card:nth-child(2) {
+            background: var(--navy);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-card:nth-child(3) {
+            background: #2A3020;
+        }
+
+        .stat-card:nth-child(4) {
+            background: #2A1F35;
+        }
+
+        .stat-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 18px;
+            border-radius: 999px;
+            font-family: var(--serif);
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .stat-card:nth-child(1) .stat-badge {
+            background: #1A0D0F;
+            color: var(--light);
+        }
+
+        .stat-card:nth-child(2) .stat-badge {
+            background: #0E1018;
+            color: var(--light);
+        }
+
+        .stat-card:nth-child(3) .stat-badge {
+            background: #1A1E12;
+            color: var(--light);
+        }
+
+        .stat-card:nth-child(4) .stat-badge {
+            background: #160F1F;
+            color: var(--light);
+        }
+
+        .stat-number {
+            font-family: var(--serif);
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--rose);
+            line-height: 1;
+        }
+
+        .stat-number span {
+            font-size: 16px;
+            opacity: 0.6;
+            font-family: var(--sans);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--light);
+            opacity: 0.5;
+            text-align: center;
+        }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            background: var(--navy);
+            padding: 0 0 64px;
+            scroll-margin-top: 88px;
+        }
+
+        .contact-card {
+            background: var(--brown);
+            border-radius: 20px;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(155, 107, 138, 0.2);
+        }
+
+        .contact-heading {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .contact-email {
+            font-size: 14px;
+            color: var(--rose);
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .contact-email:hover {
+            opacity: 1;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--light);
+            opacity: 0.3;
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--light);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 8px 18px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .social-link:hover {
+            background: rgba(155, 107, 138, 0.2);
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container">
+            <a href="#hero-section" class="nav-logo">shaikhah.Dev</a>
+            <ul class="nav-links">
+                <li><a href="#hero-section">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <!-- <a href="#contact" class="nav-cta">Hire me</a> -->
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-wrapper" id="hero-section" style="scroll-margin-top: 88px;">
+        <div class="container">
+            <div class="hero-card">
+
+                <div class="hero-top">
+                    <div class="hero-avatar">SF</div>
+                    <div class="hero-info">
+                        <p></p>
+                        <h1 class="hero-name">shaikhah AL-Fawaz</h1>
+                        <p class="hero-role"> Java · Python · Flutter</p>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn-filled">View Work</a>
+                        <a href="/Users/shaikhah/Desktop/Shaikhah CV.pdf" target="_blank" class="btn-outline">Resume</a>
+                    </div>
+                </div>
+
+                <div class="hero-about">
+                    <p class="section-label">About me</p>
+                    <p class="about-text">I'm Shaikhah AL-Fawaz, a software engineering student passionate about
+                        building meaningful technology. I work across mobile, web, and AI from Flutter apps to machine
+                        learning dashboards. I care deeply about clean code, thoughtful design, and creating things that
+                        actually help people.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="projects-container">
+                <p class="section-label projects-label">My Projects</p>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <span class="project-card-badge">Mobile</span>
+                        <h3 class="project-title">Giftly App 🎁</h3>
+                        <p class="project-desc">A mobile app that helps you find the perfect gift based on age,
+                            interests and budget.</p>
+                        <div class="project-tags">
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Dart</span>
+                            <span class="tag">Firebase</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-card-badge">AI Dashboard</span>
+                        <h3 class="project-title">Suhail 🔋</h3>
+                        <p class="project-desc">An AI-powered dashboard that manages electricity and water consumption
+                            in skyscrapers using machine learning.</p>
+                        <a href="https://suhail-8hq9.onrender.com" target="_blank" class="project-demo">Live Demo ↗</a>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-card-badge">UI/UX</span>
+                        <h3 class="project-title">WalkSafe 🚶</h3>
+                        <p class="project-desc">A concept mobile app designed in Figma for improving pedestrian safety
+                            with optimized routes and real-time hazard reporting.</p>
+                        <div class="project-tags">
+                            <span class="tag">Figma</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Concept</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section" id="skills">
+        <div class="container">
+            <p class="section-label">By the numbers</p>
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-badge">Solve</span>
+                    <p class="stat-number">100<span>+</span></p>
+                    <p class="stat-label">LeetCode problems</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-badge">Design</span>
+                    <p class="stat-number">8<span>+</span></p>
+                    <p class="stat-label">Interfaces</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-badge">Write</span>
+                    <p class="stat-number">5<span>h/day</span></p>
+                    <p class="stat-label">Coding</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-badge">Repos</span>
+                    <p class="stat-number">4</p>
+                    <p class="stat-label">on GitHub</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h2 class="contact-heading">Let's build something together</h2>
+                <a href="mailto:shaikhah.mohamd@gmail.com" class="contact-email">shaikhah.mohamd@gmail.com</a>
+                <a href="mailto:shaikhah.mohamd@gmail.com" class="btn-filled">Get in touch</a>
+                <div class="contact-socials">
+                    <a href="https://www.linkedin.com/in/shaikhah-mohammed" target="_blank" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.２ ２４ ２４ ２３．２２７ ２４ ２２．２７１V１．７２９C２４．７７４ ２３．２２７．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９２．７９₂．７９₂．７９₂．７ ninety-two." />
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/shaikhah-mhmd" target="_blank" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© shaikhah AL-Fawaz · Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        // Always start at the top on page load
+        history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+    </script>
+
+</body>
+
+</html>
