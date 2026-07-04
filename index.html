@@ -43,8 +43,6 @@
             margin: 0 auto;
             padding: 0 40px;
         }
-
-        /* ── NAVBAR ── */
         nav {
             position: sticky;
             top: 0;
@@ -105,8 +103,6 @@
         .nav-cta:hover {
             opacity: 0.85;
         }
-
-        /* ── HERO ── */
         .hero-wrapper {
             background: var(--navy);
             padding: 40px 0 48px;
@@ -216,8 +212,6 @@
             border-color: rgba(200, 205, 232, 0.7);
             color: #fff;
         }
-
-        /* ── ABOUT inside hero card ── */
         .hero-about {
             padding: 28px 0 0;
         }
@@ -240,7 +234,6 @@
             max-width: 700px;
         }
 
-        /* ── PROJECTS SECTION ── */
         .projects-section {
             background: var(--navy);
             padding: 0 0 48px;
@@ -351,7 +344,6 @@
             border: 0.5px solid rgba(155, 107, 138, 0.35);
         }
 
-        /* ── STATS ── */
         .stats-section {
             background: var(--navy);
             padding: 0 0 48px;
@@ -453,7 +445,6 @@
             text-align: center;
         }
 
-        /* ── CONTACT ── */
         .contact-section {
             background: var(--navy);
             padding: 0 0 64px;
@@ -491,14 +482,13 @@
             opacity: 1;
         }
 
-        /* ── FOOTER ── */
         footer {
             background: var(--navy);
             border-top: 0.5px solid rgba(255, 255, 255, 0.06);
             padding: 20px 0;
             text-align: center;
             font-size: 12px;
-            color: var(--light);
+             color: var(--light);
             opacity: 0.3;
         }
 
@@ -533,7 +523,6 @@
 
 <body>
 
-    <!-- NAVBAR -->
     <nav>
         <div class="container">
             <a href="#hero-section" class="nav-logo">shaikhah.Dev</a>
@@ -546,8 +535,6 @@
             <!-- <a href="#contact" class="nav-cta">Hire me</a> -->
         </div>
     </nav>
-
-    <!-- HERO -->
     <section class="hero-wrapper" id="hero-section" style="scroll-margin-top: 88px;">
         <div class="container">
             <div class="hero-card">
@@ -561,7 +548,7 @@
                     </div>
                     <div class="hero-buttons">
                         <a href="#projects" class="btn-filled">View Work</a>
-                        <a href="/Users/shaikhah/Desktop/Shaikhah CV.pdf" target="_blank" class="btn-outline">Resume</a>
+                        <a href="Shaikhah CV.pdf" target="_blank" class="btn-outline">Resume</a>
                     </div>
                 </div>
 
@@ -576,8 +563,6 @@
             </div>
         </div>
     </section>
-
-    <!-- PROJECTS -->
     <section class="projects-section" id="projects">
         <div class="container">
             <div class="projects-container">
@@ -627,7 +612,6 @@
         </div>
     </section>
 
-    <!-- STATS -->
     <section class="stats-section" id="skills">
         <div class="container">
             <p class="section-label">By the numbers</p>
@@ -660,8 +644,6 @@
             </div>
         </div>
     </section>
-
-    <!-- CONTACT -->
     <section class="contact-section" id="contact">
         <div class="container">
             <div class="contact-card">
@@ -686,18 +668,14 @@
                 </div>
             </div>
     </section>
-
-    <!-- FOOTER -->
     <footer>
         <p>© shaikhah AL-Fawaz · Built with HTML, CSS & JavaScript</p>
     </footer>
 
     <script>
-        // Always start at the top on page load
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
     </script>
 
 </body>
-
 </html>
